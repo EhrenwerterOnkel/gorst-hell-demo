@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fliesenleger Ulrich Gorst – Schwäbisch Gmünd</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:   oklch(97% 0.006 60);
+  --surf: oklch(100% 0 0);
+  --card: oklch(94% 0.008 60);
+  --brd:  oklch(88% 0.01 60);
+  --text: oklch(18% 0.015 55);
+  --mut:  oklch(48% 0.01 55);
+  --clay: oklch(55% 0.12 52);
+  --clay2:oklch(46% 0.1 48);
+  --r:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.demo-banner{background:var(--clay);color:#fff;text-align:center;padding:10px 20px;font-size:14px;font-weight:700;letter-spacing:.3px}
+nav{position:sticky;top:0;z-index:90;background:oklch(100% 0 0 / .96);backdrop-filter:blur(12px);border-bottom:1px solid var(--brd);padding:0 5vw;box-shadow:0 1px 8px oklch(18% 0.015 55 / .05)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{font-size:17px;font-weight:700;color:var(--clay);text-decoration:none}
+.nav-logo span{color:var(--mut);font-weight:400;font-size:13px;margin-left:4px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--mut);text-decoration:none;font-size:14px;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--clay);color:#fff;padding:9px 22px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.88}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;border:none;background:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;flex-direction:column;background:var(--surf);border-top:1px solid var(--brd)}
+.mobile-menu a{padding:16px 5vw;color:var(--text);text-decoration:none;font-size:16px;border-bottom:1px solid var(--brd)}
+.mobile-menu.open{display:flex}
+
+/* HERO */
+.hero{background:linear-gradient(155deg,var(--clay2),oklch(38% 0.09 45));padding:100px 5vw;min-height:520px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,oklch(100% 0 0 / .04) 0,oklch(100% 0 0 / .04) 1px,transparent 1px,transparent 55px),repeating-linear-gradient(90deg,oklch(100% 0 0 / .04) 0,oklch(100% 0 0 / .04) 1px,transparent 1px,transparent 55px)}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.htag{display:inline-flex;align-items:center;gap:8px;background:oklch(100% 0 0 / .15);border:1px solid oklch(100% 0 0 / .3);border-radius:100px;padding:7px 16px;font-size:13px;color:oklch(95% 0 0);margin-bottom:24px;font-weight:500}
+h1{font-size:clamp(2.2rem,4vw,3.4rem);font-weight:700;line-height:1.1;letter-spacing:-.04em;margin-bottom:20px;color:#fff}
+h1 em{font-style:normal;color:oklch(88% 0.06 70)}
+.hsub{font-size:16px;color:oklch(85% 0.01 60);max-width:480px;margin-bottom:32px;line-height:1.65}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap}
+.bp{background:#fff;color:var(--clay2);padding:13px 28px;border-radius:9px;font-weight:700;font-size:15px;text-decoration:none;transition:opacity .2s;display:inline-block}
+.bp:hover{opacity:.9}
+.bg{border:1px solid oklch(100% 0 0 / .35);color:#fff;padding:13px 28px;border-radius:9px;font-size:15px;text-decoration:none;transition:.2s;display:inline-block}
+.bg:hover{background:oklch(100% 0 0 / .1)}
+.hcard{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:18px;box-shadow:0 4px 20px oklch(18% 0.015 55 / .1)}
+.hci{display:flex;align-items:center;gap:12px}
+.hci-i{width:38px;height:38px;background:oklch(55% 0.12 52 / .1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hci-i svg{width:17px;height:17px;stroke:var(--clay);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hci-l{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
+.hci-v{font-size:14px;font-weight:500;color:var(--text)}
+.hci-v a{color:var(--text);text-decoration:none}
+
+section{padding:80px 5vw}
+.si{max-width:1200px;margin:0 auto}
+.tag{font-size:13px;font-weight:600;color:var(--clay);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-bottom:16px}
+.sub{color:var(--mut);font-size:16px;max-width:540px;line-height:1.65}
+
+/* LEISTUNGEN */
+.ls{background:var(--surf)}
+.lg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.lc{background:var(--bg);border:1px solid var(--brd);border-radius:var(--r);padding:24px;transition:.25s}
+.lc:hover{border-color:var(--clay);transform:translateY(-2px);box-shadow:0 4px 16px oklch(55% 0.12 52 / .1)}
+.li{width:44px;height:44px;background:oklch(55% 0.12 52 / .1);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.li svg{width:22px;height:22px;stroke:var(--clay);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lc h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.lc p{font-size:13px;color:var(--mut);line-height:1.55}
+
+/* ÜBER */
+.ug{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.uv{background:linear-gradient(135deg,oklch(55% 0.12 52 / .08),oklch(55% 0.12 52 / .03));border:1px solid var(--brd);border-radius:var(--r);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.uv::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--clay),var(--clay2))}
+.uv svg{width:60%;height:60%;stroke:var(--clay);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.25}
+.ut p{color:var(--mut);font-size:15px;line-height:1.75;margin-bottom:14px}
+.fl{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:9px}
+.fl li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.fl li::before{content:'✓';color:var(--clay);font-weight:700;flex-shrink:0}
+
+/* KONTAKT */
+.ks{background:var(--card)}
+.kg{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;margin-top:44px;align-items:start}
+.ki h3{font-size:17px;font-weight:600;margin-bottom:18px}
+.ii{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.ii-i{width:36px;height:36px;background:oklch(55% 0.12 52 / .1);border:1px solid oklch(55% 0.12 52 / .2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ii-i svg{width:15px;height:15px;stroke:var(--clay);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.il{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
+.iv{font-size:14px;font-weight:500}
+.iv a{color:var(--text);text-decoration:none}
+.iv a:hover{color:var(--clay)}
+.form-wrap{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);padding:28px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px;font-weight:500}
+.fg input,.fg textarea{width:100%;background:var(--bg);border:1px solid var(--brd);border-radius:8px;padding:10px 13px;color:var(--text);font-family:inherit;font-size:14px;transition:.2s;outline:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--clay)}
+.fg textarea{min-height:100px;resize:vertical}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bs{width:100%;background:var(--clay);color:#fff;border:none;padding:12px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;transition:opacity .2s}
+.bs:hover{opacity:.88}
+.fn{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+footer{background:var(--surf);border-top:1px solid var(--brd);padding:28px 5vw}
+.fi{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.fc{color:var(--mut);font-size:13px}
+.fll{display:flex;gap:18px}
+.fll button{background:none;border:none;color:var(--mut);font-size:13px;cursor:pointer;font-family:inherit;transition:color .2s}
+.fll button:hover{color:var(--text)}
+.modal{display:none;position:fixed;inset:0;background:oklch(18% 0.015 55 / .5);backdrop-filter:blur(6px);z-index:300;padding:24px;overflow-y:auto}
+.modal.open{display:flex;align-items:flex-start;justify-content:center}
+.modal-box{background:var(--surf);border:1px solid var(--brd);border-radius:18px;max-width:680px;width:100%;padding:44px;margin:auto;position:relative;box-shadow:0 8px 40px oklch(18% 0.015 55 / .15)}
+.modal-box h3{font-size:20px;font-weight:700;margin-bottom:22px;padding-right:36px}
+.modal-box h4{font-size:14px;font-weight:600;margin:18px 0 7px;color:var(--clay)}
+.modal-box p,.modal-box li{font-size:14px;color:var(--mut);line-height:1.7;margin-bottom:5px}
+.mc{position:absolute;top:18px;right:18px;background:var(--bg);border:1px solid var(--brd);border-radius:7px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;color:var(--mut)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.hero-inner,.ug,.kg{grid-template-columns:1fr}.hcard{display:none}}
+@media(max-width:700px){.lg{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.lg{grid-template-columns:1fr}.nav-links,.nav-cta{display:none}.hamburger{display:flex}.fr{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">⚡ DEMO-WEBSITE — Noch nicht live · Nur zur Ansicht</div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">Fliesenleger Gorst<span>Schwäbisch Gmünd</span></a>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ueber">Über mich</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="nav-cta" href="#kontakt">Anfrage stellen</a>
+    <button class="hamburger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#ueber">Über mich</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="reveal">
+      <div class="htag">Fliesenleger · Schwäbisch Gmünd</div>
+      <h1>Präzision vom<br><em>ersten Fliese</em><br>bis zum Finish.</h1>
+      <p class="hsub">Ulrich Gorst steht für saubere Fliesenarbeit, faire Preise und termingerechte Ausführung — vom Badezimmer bis zur Terrasse.</p>
+      <div class="hbtns">
+        <a class="bp" href="#kontakt">Kostenlos anfragen</a>
+        <a class="bg" href="#leistungen">Leistungen ansehen</a>
+      </div>
+    </div>
+    <div class="hcard reveal">
+      <div class="hci"><div class="hci-i"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="hci-l">Telefon / WhatsApp</div><div class="hci-v"><a href="tel:+491632896857">0163 2896857</a></div></div></div>
+      <div class="hci"><div class="hci-i"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><div class="hci-l">E-Mail</div><div class="hci-v"><a href="mailto:ug-fliesenleger@web.de">ug-fliesenleger@web.de</a></div></div></div>
+      <div class="hci"><div class="hci-i"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="hci-l">Adresse</div><div class="hci-v">Bethlehemer Str. 6<br>73525 Schwäbisch Gmünd</div></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="ls" id="leistungen">
+  <div class="si">
+    <p class="tag reveal">Was ich biete</p>
+    <h2 class="reveal">Alle Fliesenarbeiten<br>aus einer Hand</h2>
+    <p class="sub reveal">Von klassisch bis großformatig — ich verlege alles sauber, sicher und dauerhaft.</p>
+    <div class="lg">
+      <div class="lc reveal"><div class="li"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><h3>Fliesen & Keramik</h3><p>Wand- und Bodenbeläge jeder Art, innen wie außen, präzise verlegt.</p></div>
+      <div class="lc reveal"><div class="li"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>Naturstein & Feinsteinzeug</h3><p>Hochwertige Materialien für Küche, Bad, Terrasse und Wohnbereich.</p></div>
+      <div class="lc reveal"><div class="li"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg></div><h3>Großformatige Fliesen</h3><p>Platten bis 120×120 cm — fugenarm, modern, beeindruckend.</p></div>
+      <div class="lc reveal"><div class="li"><svg viewBox="0 0 24 24"><path d="M4 22V8l8-6 8 6v14"/><path d="M9 22V12h6v10"/></svg></div><h3>Flachduschen</h3><p>Barrierefreie Duschlösungen mit perfektem Gefälle und Abdichtung.</p></div>
+      <div class="lc reveal"><div class="li"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Abdichtung & Estrich</h3><p>Fachgerechte Abdichtung und Bodenausgleich als Basis jeder Verlegung.</p></div>
+      <div class="lc reveal"><div class="li"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 15h16M4 11h16M4 7h16"/></svg></div><h3>Mosaik & Granittreppen</h3><p>Treppen, Mosaik-Flächen und Sonderlösungen auf Anfrage.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ueber">
+  <div class="si">
+    <div class="ug">
+      <div class="uv reveal">
+        <svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="20" width="30" height="30" rx="1"/><rect x="45" y="20" width="30" height="30" rx="1"/>
+          <rect x="80" y="20" width="30" height="30" rx="1"/><rect x="10" y="55" width="30" height="30" rx="1"/>
+          <rect x="45" y="55" width="30" height="30" rx="1"/><rect x="80" y="55" width="30" height="30" rx="1"/>
+          <line x1="10" y1="15" x2="120" y2="15"/><line x1="10" y1="52" x2="120" y2="52"/><line x1="10" y1="87" x2="120" y2="87"/>
+          <line x1="8" y1="15" x2="8" y2="90"/><line x1="43" y1="15" x2="43" y2="90"/><line x1="78" y1="15" x2="78" y2="90"/><line x1="112" y1="15" x2="112" y2="90"/>
+          <path d="M115 70 L125 60 L130 65 L115 80Z" opacity=".6"/><line x1="110" y1="75" x2="120" y2="65" opacity=".6"/>
+        </svg>
+      </div>
+      <div class="ut reveal">
+        <p class="tag">Über mich</p>
+        <h2>Handwerk mit Sorgfalt.</h2>
+        <p>Ich, Ulrich Gorst, bin selbstständiger Fliesenleger in Schwäbisch Gmünd. Für mich zählt das Ergebnis: sauber verlegte Fliesen, dichte Abdichtungen und ein Auftrag, der hält.</p>
+        <p>Ob Badezimmer-Renovation, neue Terrasse oder anspruchsvoller Naturstein — ich führe jeden Auftrag persönlich und gewissenhaft aus.</p>
+        <ul class="fl">
+          <li>Direkte Kommunikation — ohne Umwege</li>
+          <li>Alle Materialien: Fliesen bis Naturstein und Granit</li>
+          <li>Abdichtung nach anerkannten Regeln der Technik</li>
+          <li>Kostenlose Besichtigung vor Ort</li>
+          <li>WhatsApp-Kontakt möglich</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ks" id="kontakt">
+  <div class="si">
+    <p class="tag reveal">Kontakt</p>
+    <h2 class="reveal">Anfrage stellen</h2>
+    <p class="sub reveal">Kurze Beschreibung genügt — ich melde mich schnell zurück.</p>
+    <div class="kg">
+      <div class="reveal">
+        <h3>So erreichen Sie mich</h3>
+        <div class="ii"><div class="ii-i"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="il">Telefon / WhatsApp</div><div class="iv"><a href="tel:+491632896857">0163 2896857</a></div></div></div>
+        <div class="ii"><div class="ii-i"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><div class="il">E-Mail</div><div class="iv"><a href="mailto:ug-fliesenleger@web.de">ug-fliesenleger@web.de</a></div></div></div>
+        <div class="ii"><div class="ii-i"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="il">Adresse</div><div class="iv">Bethlehemer Str. 6<br>73525 Schwäbisch Gmünd</div></div></div>
+      </div>
+      <div class="reveal">
+        <div class="form-wrap">
+          <form action="https://formsubmit.co/ajax/benediktkinkel.web@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Neue Anfrage – Fliesenleger Gorst">
+            <input type="hidden" name="_captcha" value="false">
+            <div class="fr">
+              <div class="fg"><label>Vorname</label><input type="text" name="vorname" placeholder="Max" required></div>
+              <div class="fg"><label>Nachname</label><input type="text" name="nachname" placeholder="Mustermann" required></div>
+            </div>
+            <div class="fr">
+              <div class="fg"><label>Telefon</label><input type="tel" name="telefon" placeholder="07171 ..."></div>
+              <div class="fg"><label>E-Mail</label><input type="email" name="email" placeholder="max@beispiel.de" required></div>
+            </div>
+            <div class="fg"><label>Was soll gefliest werden?</label><textarea name="nachricht" placeholder="Bad, Terrasse, Küche ... kurze Beschreibung" required></textarea></div>
+            <button type="submit" class="bs">Anfrage absenden</button>
+            <p class="fn">Kostenlos &amp; unverbindlich</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fi">
+    <p class="fc">© 2024 Fliesenleger Ulrich Gorst · Schwäbisch Gmünd</p>
+    <div class="fll">
+      <button onclick="openModal('impressum')">Impressum</button>
+      <button onclick="openModal('datenschutz')">Datenschutz</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal-impressum" onclick="if(event.target===this)closeModal('impressum')">
+  <div class="modal-box">
+    <button class="mc" onclick="closeModal('impressum')">×</button>
+    <h3>Impressum</h3>
+    <h4>Angaben gemäß § 5 TMG</h4>
+    <p>Fliesenleger Ulrich Gorst<br>Bethlehemer Str. 6<br>73525 Schwäbisch Gmünd</p>
+    <h4>Kontakt</h4>
+    <p>Telefon: 0163 2896857<br>E-Mail: ug-fliesenleger@web.de</p>
+    <h4>Streitschlichtung</h4>
+    <p>Die EU-Kommission stellt eine Online-Streitbeilegungsplattform bereit: <a href="https://ec.europa.eu/consumers/odr" style="color:var(--clay)">https://ec.europa.eu/consumers/odr</a></p>
+    <p>Wir nehmen nicht an Streitbeilegungsverfahren vor Verbraucherschlichtungsstellen teil (§ 36 VSBG).</p>
+  </div>
+</div>
+<div class="modal" id="modal-datenschutz" onclick="if(event.target===this)closeModal('datenschutz')">
+  <div class="modal-box">
+    <button class="mc" onclick="closeModal('datenschutz')">×</button>
+    <h3>Datenschutzerklärung</h3>
+    <h4>1. Verantwortliche Stelle</h4>
+    <p>Ulrich Gorst, Bethlehemer Str. 6, 73525 Schwäbisch Gmünd, Tel. 0163 2896857, ug-fliesenleger@web.de</p>
+    <h4>2. Allgemeines</h4>
+    <p>Diese Website setzt keine Cookies und nutzt kein Tracking.</p>
+    <h4>3. Hosting</h4>
+    <p>Diese Website wird gehostet von Netlify, Inc., San Francisco, USA. Netlify ist dem EU-US Data Privacy Framework beigetreten. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <h4>4. Kontaktformular</h4>
+    <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO. Dienstleister: FormSubmit.co als Auftragsverarbeiter gem. Art. 28 DSGVO.</p>
+    <h4>5. Ihre Rechte</h4>
+    <p>Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20), Widerspruch (Art. 21 DSGVO).</p>
+    <h4>6. Beschwerderecht</h4>
+    <p>Landesbeauftragter für den Datenschutz und die Informationsfreiheit Baden-Württemberg, 70025 Stuttgart.</p>
+  </div>
+</div>
+
+<script>
+const burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');menu.classList.toggle('open')});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');menu.classList.remove('open')}));
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function openModal(id){document.getElementById('modal-'+id).classList.add('open')}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+document.querySelector('form').addEventListener('submit',async function(e){
+  e.preventDefault();const btn=this.querySelector('button[type=submit]');
+  btn.textContent='Wird gesendet...';btn.disabled=true;
+  try{await fetch(this.action,{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}});btn.textContent='Gesendet! ✓';this.reset();}
+  catch{btn.textContent='Fehler – bitte anrufen';btn.disabled=false}
+});
+</script>
+</body>
+</html>
